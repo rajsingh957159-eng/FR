@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>ExcelMerge Pro</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+
+<style>
+/* ===== THEME VARIABLES ===== */
+:root {
+  --bg: #0f172a;
+  --card: #111827;
+  --text: #e5e7eb;
+  --primary: #6366f1;
+  --border: #334155;
+}
+
+.light {
+  --bg: #f8fafc;
+  --card: #ffffff;
+  --text: #020617;
+  --primary: #2563eb;
+  --border: #cbd5e1;
+}
+
+/* ===== BASE ===== */
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  transition: background .3s, color .3s;
+}
+
+/* ===== NAVBAR ===== */
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 25px;
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+}
+
+nav a {
+  color: var(--text);
+  text-decoration: none;
+  margin: 0 10px;
+  font-weight: bold;
+}
+
+nav button {
+  background: var(--primary);
+  color: #fff;
+  border: none;
+  padding: 7px 14px;
+  border-radius: 20px;
+  cursor: pointer;
+}
+
+/* ===== SECTIONS ===== */
+section {
+  padding: 80px 20px;
+}
+
+.container {
+  max-width: 1100px;
+  margin: auto;
+}
+
+/* ===== HOME ===== */
+.hero {
+  text-align: center;
+  animation: fadeUp 1s ease;
+}
+
+.hero h1 {
+  font-size: 42px;
+}
+
+.hero p {
+  opacity: .85;
+}
+
+.hero .cta {
+  margin-top: 25px;
+  padding: 14px 30px;
+  font-size: 16px;
+  background: var(--primary);
+  color: white;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+}
+
+/* ===== FEATURES ===== */
+.features {
+  margin-top: 60px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background: var(--card);
+  padding: 25px;
+  border-radius: 15px;
+  transition: .3s;
+  border: 1px solid var(--border);
+}
+
+.card:hover {
+  transform: translateY(-8px);
+}
+
+/* ===== TOOL ===== */
+.tool-box {
+  background: var(--card);
+  padding: 30px;
+  border-radius: 15px;
+  border: 1px solid var(--border);
+}
+
+.drop {
+  border: 2px dashed var(--primary);
+  padding: 30px;
+  text-align: center;
+  cursor: pointer;
+}
+
+.controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 15px;
+  margin-top: 20px;
+}
+
+input, select {
+  padding: 8px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+}
+
+.primary {
+  margin-top: 20px;
+  padding: 12px;
+  border-radius: 8px;
+  border: none;
+  background: var(--primary);
+  color: white;
+  cursor: pointer;
+}
+
+.preview {
+  margin-top: 20px;
+  max-height: 260px;
+  overflow: auto;
+  border: 1px solid var(--border);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+td, th {
+  border: 1px solid var(--border);
+  padding: 6px;
+}
+
+/* ===== FOOTER ===== */
+footer {
+  text-align: center;
+  padding: 25px;
+  opacity: .7;
+}
+
+/* ===== ANIMATION ===== */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <b>ExcelMerge Pro</b>
+  <div>
+    <a href="#home">Home</a>
+    <a href="#features">Features</a>
+    <a href="#tool">Tool</a>
+    <button onclick="toggleTheme()">🌙</button>
+  </div>
+</nav>
+
+<!-- HOME -->
+<section id="home">
+  <div class="container hero">
+    <h1>Ultimate Excel Merge Tool</h1>
+    <p>Merge • Clean • Preview • Export — 100% Browser Based</p>
+    <a href="#tool"><button class="cta">Get Started</button></a>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="features">
+  <div class="container features">
+    <div class="card">📂 Multiple Excel Upload</div>
+    <div class="card">🔀 Merge All Sheets</div>
+    <div class="card">🧹 Remove Duplicates</div>
+    <div class="card">🌙 Dark / Light Mode</div>
+    <div class="card">📥 XLSX & CSV Export</div>
+    <div class="card">⚡ GitHub Pages Ready</div>
+  </div>
+</section>
+
+<!-- TOOL -->
+<section id="tool">
+  <div class="container tool-box">
+    <h2>Excel Merge Tool</h2>
+
+    <div class="drop" onclick="fileInput.click()">
+      Drag & Drop Excel Files or Click
+      <input type="file" id="fileInput" multiple accept=".xlsx,.xls" hidden>
+    </div>
+
+    <div class="controls">
+      <label><input type="checkbox" id="dup"> Remove duplicates</label>
+      <label>Merge key <input id="key" placeholder="ID / Email"></label>
+      <label>File name <input id="name" value="merged_excel"></label>
+      <label>
+        Format
+        <select id="format">
+          <option value="xlsx">XLSX</option>
+          <option value="csv">CSV</option>
+        </select>
+      </label>
+    </div>
+
+    <button class="primary" onclick="merge()">Merge & Download</button>
+    <div class="preview" id="preview"></div>
+  </div>
+</section>
+
+<footer>
+  © 2026 ExcelMerge Pro
+</footer>
+
+<script>
+let files = [];
+const fileInput = document.getElementById("fileInput");
+
+/* ===== THEME ===== */
+function toggleTheme() {
+  document.body.classList.toggle("light");
+  localStorage.theme = document.body.classList.contains("light") ? "light" : "dark";
+}
+
+if (localStorage.theme === "light") {
+  document.body.classList.add("light");
+}
+
+/* ===== FILE UPLOAD ===== */
+fileInput.onchange = e => files = [...e.target.files];
+
+/* ===== MERGE ===== */
+function merge() {
+  if (files.length < 2) {
+    alert("Upload at least 2 Excel files");
+    return;
+  }
+
+  let rows = [];
+  let done = 0;
+
+  files.forEach(file => {
+    const reader = new FileReader();
+    reader.onload = e => {
+      const wb = XLSX.read(e.target.result, { type: "array" });
+      wb.SheetNames.forEach(sheet => {
+        XLSX.utils.sheet_to_json(wb.Sheets[sheet], { defval: "" })
+          .forEach(row => rows.push(row));
+      });
+      if (++done === files.length) finish(rows);
+    };
+    reader.readAsArrayBuffer(file);
+  });
+}
+
+function finish(rows) {
+  const key = document.getElementById("key").value;
+
+  if (key) {
+    const map = {};
+    rows.forEach(r => map[r[key]] = { ...map[r[key]], ...r });
+    rows = Object.values(map);
+  }
+
+  if (dup.checked) {
+    rows = [...new Map(rows.map(r => [JSON.stringify(r), r])).values()];
+  }
+
+  renderPreview(rows);
+  download(rows);
+}
+
+function renderPreview(rows) {
+  const p = document.getElementById("preview");
+  let html = "<table><thead><tr>";
+
+  Object.keys(rows[0]).forEach(h => html += `<th>${h}</th>`);
+  html += "</tr></thead><tbody>";
+
+  rows.slice(0, 10).forEach(r => {
+    html += "<tr>";
+    Object.values(r).forEach(v => html += `<td>${v}</td>`);
+    html += "</tr>";
+  });
+
+  p.innerHTML = html + "</tbody></table>";
+}
+
+function download(rows) {
+  const name = document.getElementById("name").value;
+
+  if (format.value === "csv") {
+    const csv = [Object.keys(rows[0]).join(",")]
+      .concat(rows.map(r => Object.values(r).join(","))).join("\n");
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([csv]));
+    a.download = name + ".csv";
+    a.click();
+  } else {
+    const ws = XLSX.utils.json_to_sheet(rows);
+    const wb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb, ws, "Merged");
+    XLSX.writeFile(wb, name + ".xlsx");
+  }
+}
+</script>
+
+</body>
+</html>
